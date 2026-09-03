@@ -42,14 +42,14 @@ public class GeradorQuestoes
                 return new Questao(a + " - " + b, a - b);
 
             case Operacao.Multiplicacao:
-                int limite = max > 20 ? 20 : max;
+                int limite = LimiteMultiplicacao();
                 a = random.Next(2, limite + 1);
                 b = random.Next(2, limite + 1);
                 return new Questao(a + " x " + b, a * b);
 
             default:
                 int divisor = random.Next(2, 11);
-                int quociente = random.Next(1, max > 20 ? 21 : max + 1);
+                int quociente = random.Next(1, LimiteQuociente() + 1);
                 return new Questao((divisor * quociente) + " / " + divisor, quociente);
         }
     }
@@ -67,5 +67,35 @@ public class GeradorQuestoes
         }
 
         return 100;
+    }
+
+    private int LimiteMultiplicacao()
+    {
+        if (dificuldade == Dificuldade.Facil)
+        {
+            return 10;
+        }
+
+        if (dificuldade == Dificuldade.Medio)
+        {
+            return 15;
+        }
+
+        return 20;
+    }
+
+    private int LimiteQuociente()
+    {
+        if (dificuldade == Dificuldade.Facil)
+        {
+            return 10;
+        }
+
+        if (dificuldade == Dificuldade.Medio)
+        {
+            return 15;
+        }
+
+        return 20;
     }
 }
