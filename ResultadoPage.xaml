@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesafioMatematico.Views.ResultadoPage"
+             Title="Resultado">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Fim da partida"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="ClassificacaoLabel"
+                   FontSize="34"
+                   FontAttributes="Bold" />
+
+            <Border StrokeThickness="1" Stroke="LightGray" Padding="20">
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Pontuacao total" FontSize="16" />
+                        <Label x:Name="PontuacaoLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Acertos" FontSize="16" />
+                        <Label x:Name="AcertosLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Erros" FontSize="16" />
+                        <Label x:Name="ErrosLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Aproveitamento" FontSize="16" />
+                        <Label x:Name="AproveitamentoLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Tempo medio por questao" FontSize="16" />
+                        <Label x:Name="TempoMedioLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Dificuldade" FontSize="16" />
+                        <Label x:Name="DificuldadeLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="JogarNovamenteButton"
+                    Text="Jogar novamente"
+                    FontSize="18"
+                    HeightRequest="54"
+                    Margin="0,12,0,0"
+                    Clicked="JogarNovamenteButton_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

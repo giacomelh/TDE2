@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesafioMatematico.Views.ConfiguracaoPage"
+             Title="Desafio Matematico">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="Monte sua partida"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Label Text="10 questoes, 30 segundos cada."
+                   FontSize="15"
+                   TextColor="Gray" />
+
+            <Label Text="Operacoes" FontSize="19" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="AdicaoCheck" IsChecked="True" />
+                <Label Text="Adicao (+)" VerticalOptions="Center" FontSize="16" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="SubtracaoCheck" IsChecked="True" />
+                <Label Text="Subtracao (-)" VerticalOptions="Center" FontSize="16" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="MultiplicacaoCheck" />
+                <Label Text="Multiplicacao (x)" VerticalOptions="Center" FontSize="16" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="DivisaoCheck" />
+                <Label Text="Divisao (/)" VerticalOptions="Center" FontSize="16" />
+            </HorizontalStackLayout>
+
+            <Label Text="Dificuldade" FontSize="19" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <RadioButton x:Name="FacilRadio"
+                         Content="Facil - numeros de 1 a 10"
+                         GroupName="dificuldade"
+                         IsChecked="True" />
+
+            <RadioButton x:Name="MedioRadio"
+                         Content="Medio - numeros de 1 a 50"
+                         GroupName="dificuldade" />
+
+            <RadioButton x:Name="DificilRadio"
+                         Content="Dificil - numeros de 1 a 100"
+                         GroupName="dificuldade" />
+
+            <Label x:Name="AvisoLabel"
+                   TextColor="Red"
+                   FontSize="14"
+                   IsVisible="False" />
+
+            <Button x:Name="IniciarButton"
+                    Text="Comecar partida"
+                    FontSize="18"
+                    HeightRequest="54"
+                    Margin="0,12,0,0"
+                    Clicked="IniciarButton_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
